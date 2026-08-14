@@ -1,0 +1,16 @@
+# PENNA BOOKS - Robots.txt
+# Prestige Independent Publishing House & Bookstore | London & Istanbul
+# https://pennabooks.com
+
+User-agent: *
+Allow: /
+
+# Disallow internal private or build paths
+Disallow: /api/
+Disallow: /_next/
+Allow: /_next/static/
+Allow: /_next/image/
+
+# Host & Sitemaps
+Host: https://pennabooks.com
+Sitemap: https://pennabooks.com/sitemap.xml

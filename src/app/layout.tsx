@@ -4,6 +4,7 @@ import '../styles/globals.css';
 import { Providers } from './providers';
 import { TopBar, Header, Footer } from '../components/layout';
 import { CartDrawer } from '../components/store/CartDrawer';
+import { GlobalJsonLd } from '../components/seo/JsonLd';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
@@ -11,6 +12,7 @@ const cinzel = Cinzel({
   variable: '--font-serif',
   display: 'swap',
 });
+
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -106,6 +108,7 @@ export default function RootLayout({
     <html lang="tr" className={`${cinzel.variable} ${plusJakartaSans.variable}`}>
       <head>
         <link rel="icon" href="/logo/penna-crest-gold.svg" type="image/svg+xml" />
+        <GlobalJsonLd />
       </head>
       <body>
         <Providers>

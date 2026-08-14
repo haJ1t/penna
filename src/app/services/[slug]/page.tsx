@@ -1,8 +1,9 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { publishingServices, PublishingService } from '../../../data/services';
+import { publishingServices } from '../../../data/services';
 import { ServiceDetailClient } from './ServiceDetailClient';
+import { BreadcrumbJsonLd } from '../../../components/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,5 +40,17 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   const otherServices = publishingServices.filter((s) => s.id !== service.id).slice(0, 3);
 
-  return <ServiceDetailClient service={service} otherServices={otherServices} />;
+  const breadcrumbs = [
+    { name: 'Ana Sayfa', url: '/' },
+    { name: 'Yayıncılık Hizmetleri', url: '/services' },
+    { name: service.title.tr, url: `/services/${service.slug}` },
+  ];
+
+  return (
+    <>
+      <BreadcrumbJsonLd items={breadcrumbs} />
+      <ServiceDetailClient service={service} otherServices={otherServices} />
+    </>
+  );
 }
+

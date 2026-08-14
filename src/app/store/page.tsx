@@ -28,7 +28,7 @@ function StoreContent() {
   const activeLang = isLangHydrated ? lang : 'tr';
 
   // URL query param initial states
-  const initialGenre = (searchParams.get('genre') as BookGenre) || 'all';
+  const initialGenre = (searchParams.get('genre') as BookGenre | 'all') || 'all';
   const initialSearch = searchParams.get('search') || '';
 
   const [selectedGenre, setSelectedGenre] = useState<BookGenre | 'all'>(initialGenre);
@@ -43,11 +43,12 @@ function StoreContent() {
 
   // Synchronize when URL search parameters change
   useEffect(() => {
-    const genreParam = searchParams.get('genre') as BookGenre | null;
+    const genreParam = searchParams.get('genre') as BookGenre | 'all' | null;
     if (genreParam && (genresList.some((g) => g.key === genreParam) || genreParam === 'all')) {
       setSelectedGenre(genreParam);
     }
   }, [searchParams]);
+
 
   const handleOpenQuickView = (book: Book) => {
     setQuickViewBook(book);

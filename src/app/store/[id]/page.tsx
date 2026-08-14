@@ -1,8 +1,9 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
-import { books, Book } from '../../../data/books';
+import { books } from '../../../data/books';
 import { BookDetailClient } from './BookDetailClient';
+import { BookJsonLd, BreadcrumbJsonLd } from '../../../components/seo';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -64,5 +65,18 @@ export default async function BookDetailPage({ params }: Props) {
     .filter((b) => b.id !== book.id && (b.genre === book.genre || b.isFeatured))
     .slice(0, 4);
 
-  return <BookDetailClient book={book} relatedBooks={relatedBooks} />;
+  const breadcrumbs = [
+    { name: 'Ana Sayfa', url: '/' },
+    { name: 'Mağaza', url: '/store' },
+    { name: book.title.tr, url: `/store/${book.id}` },
+  ];
+
+  return (
+    <>
+      <BookJsonLd book={book} url={`https://pennabooks.com/store/${book.id}`} />
+      <BreadcrumbJsonLd items={breadcrumbs} />
+      <BookDetailClient book={book} relatedBooks={relatedBooks} />
+    </>
+  );
 }
+

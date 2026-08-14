@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1326"/>
+      <stop offset="50%" stop-color="#060b17"/>
+      <stop offset="100%" stop-color="#02040a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf4dc"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8a6912"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="35" y="35" width="530" height="830" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Neural Orbit / Cosmos Motif -->
+  <g transform="translate(300, 320)">
+    <ellipse cx="0" cy="0" rx="110" ry="40" fill="none" stroke="url(#gold)" stroke-width="1" transform="rotate(25)" opacity="0.7"/>
+    <ellipse cx="0" cy="0" rx="110" ry="40" fill="none" stroke="url(#gold)" stroke-width="1" transform="rotate(-25)" opacity="0.7"/>
+    <ellipse cx="0" cy="0" rx="110" ry="40" fill="none" stroke="url(#gold)" stroke-width="1" transform="rotate(90)" opacity="0.5"/>
+    <circle cx="0" cy="0" r="30" fill="#0d1830" stroke="url(#gold)" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="8" fill="url(#gold)"/>
+  </g>
+
+  <text x="300" y="115" font-family="'Cinzel', serif" font-size="12" fill="url(#gold)" letter-spacing="6" text-anchor="middle">OXFORD &amp; PENNA ACADEMIC</text>
+
+  <text x="300" y="520" font-family="'Cinzel', serif" font-size="34" fill="#ffffff" letter-spacing="3" text-anchor="middle" font-weight="700">DIALOGUES ON</text>
+  <text x="300" y="565" font-family="'Cinzel', serif" font-size="30" fill="url(#gold)" letter-spacing="4" text-anchor="middle" font-weight="700">MIND &amp; COSMOS</text>
+
+  <line x1="220" y1="605" x2="380" y2="605" stroke="url(#gold)" stroke-width="1.2"/>
+
+  <text x="300" y="645" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#cbd5e1" letter-spacing="2" text-anchor="middle">QUANTUM MECHANICS &amp; METAPHYSICS</text>
+  <text x="300" y="740" font-family="'Cinzel', serif" font-size="18" fill="#ffffff" letter-spacing="2" text-anchor="middle">PROF. DAVID K. THORNE</text>
+  <text x="300" y="825" font-family="'Cinzel', serif" font-size="10" fill="url(#gold)" letter-spacing="5" text-anchor="middle">OXFORD • LONDON</text>
+</svg>

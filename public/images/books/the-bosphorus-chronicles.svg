@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c121e"/>
+      <stop offset="50%" stop-color="#06090e"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5e6b3"/>
+      <stop offset="40%" stop-color="#d4af37"/>
+      <stop offset="80%" stop-color="#aa8210"/>
+      <stop offset="100%" stop-color="#e8cf78"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0c121e" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="400" fill="url(#accent)"/>
+
+  <!-- Ornate Luxury Outer Border -->
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.6"/>
+  <rect x="42" y="42" width="516" height="816" fill="none" stroke="url(#gold)" stroke-width="1" opacity="0.3" stroke-dasharray="4,4"/>
+
+  <!-- Corner Ornaments -->
+  <path d="M 42 62 L 62 42 M 558 62 L 538 42 M 42 838 L 62 858 M 558 838 L 538 858" stroke="url(#gold)" stroke-width="2" fill="none"/>
+
+  <!-- Pegasus Emblem Top -->
+  <g transform="translate(300, 110) scale(0.65)" text-anchor="middle">
+    <circle cx="0" cy="0" r="45" fill="#0f1726" stroke="url(#gold)" stroke-width="2" filter="url(#glow)"/>
+    <path d="M -20 10 C -15 -15, 0 -25, 20 -10 C 10 5, -5 15, -20 10 Z" fill="url(#gold)"/>
+    <path d="M -10 -5 C -5 -20, 15 -15, 10 5 Z" fill="#f5e6b3"/>
+    <polygon points="0,-18 5,-8 15,-8 7,-2 10,8 0,2 -10,8 -7,-2 -15,-8 -5,-8" fill="url(#gold)"/>
+  </g>
+
+  <text x="300" y="195" font-family="'Cinzel', Georgia, serif" font-size="12" fill="url(#gold)" letter-spacing="6" text-anchor="middle" font-weight="600">PENNA PRESTIGE FICTION</text>
+
+  <!-- Center Artwork / Illustration Motif -->
+  <g transform="translate(300, 360)">
+    <!-- Water Waves & Ottoman Galley Silhouette Motif -->
+    <circle cx="0" cy="0" r="110" fill="#0d1929" stroke="url(#gold)" stroke-width="1.5" opacity="0.8"/>
+    <circle cx="0" cy="0" r="95" fill="none" stroke="url(#gold)" stroke-width="0.5" opacity="0.4"/>
+    <path d="M -80 30 Q -40 10, 0 30 T 80 30" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.7"/>
+    <path d="M -70 50 Q -35 30, 0 50 T 70 50" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.5"/>
+    <path d="M -60 70 Q -30 50, 0 70 T 60 70" fill="none" stroke="url(#gold)" stroke-width="1" opacity="0.3"/>
+    <!-- Crescent & Bridge / Tower Motif -->
+    <path d="M -30 -30 Q 0 -65, 30 -30 Q 15 -15, -30 -30 Z" fill="url(#gold)" opacity="0.85"/>
+    <polygon points="0,-80 -15,-30 15,-30" fill="url(#gold)" opacity="0.9"/>
+  </g>
+
+  <!-- Title & Typography -->
+  <text x="300" y="550" font-family="'Cinzel', Georgia, serif" font-size="34" fill="#ffffff" letter-spacing="3" text-anchor="middle" font-weight="700">THE BOSPHORUS</text>
+  <text x="300" y="595" font-family="'Cinzel', Georgia, serif" font-size="32" fill="url(#gold)" letter-spacing="4" text-anchor="middle" font-weight="700">CHRONICLES</text>
+  
+  <line x1="220" y1="630" x2="380" y2="630" stroke="url(#gold)" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="300" cy="630" r="4" fill="url(#gold)"/>
+
+  <text x="300" y="675" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" fill="#cbd5e1" letter-spacing="2" text-anchor="middle" font-weight="400">A DYNASTIC SAGA BETWEEN TWO CONTINENTS</text>
+  
+  <!-- Author -->
+  <text x="300" y="760" font-family="'Cinzel', Georgia, serif" font-size="18" fill="#ffffff" letter-spacing="3" text-anchor="middle" font-weight="600">ALISTAIR VANCE &amp; LEYLA KARAHAN</text>
+  
+  <!-- Footer Imprint -->
+  <text x="300" y="830" font-family="'Cinzel', Georgia, serif" font-size="11" fill="url(#gold)" letter-spacing="5" text-anchor="middle">LONDON • ISTANBUL</text>
+</svg>

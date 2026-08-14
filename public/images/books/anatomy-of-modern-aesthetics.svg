@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141416"/>
+      <stop offset="50%" stop-color="#0a0a0c"/>
+      <stop offset="100%" stop-color="#030304"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8e7be"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#997a15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#bg)"/>
+  
+  <!-- Bauhaus Golden Ratio Construct -->
+  <g transform="translate(300, 320)">
+    <rect x="-120" y="-120" width="240" height="240" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="0" cy="0" r="120" fill="none" stroke="url(#gold)" stroke-width="1" opacity="0.5"/>
+    <line x1="-120" y1="-120" x2="120" y2="120" stroke="url(#gold)" stroke-width="1" opacity="0.4"/>
+    <line x1="120" y1="-120" x2="-120" y2="120" stroke="url(#gold)" stroke-width="1" opacity="0.4"/>
+    <circle cx="0" cy="0" r="40" fill="#1c1c22" stroke="url(#gold)" stroke-width="2"/>
+    <rect x="-20" y="-20" width="40" height="40" fill="url(#gold)"/>
+  </g>
+
+  <text x="300" y="115" font-family="'Cinzel', serif" font-size="12" fill="url(#gold)" letter-spacing="6" text-anchor="middle">PENNA LUXURY ART MONOGRAPHS</text>
+
+  <text x="300" y="520" font-family="'Cinzel', serif" font-size="34" fill="#ffffff" letter-spacing="3" text-anchor="middle" font-weight="700">ANATOMY OF</text>
+  <text x="300" y="565" font-family="'Cinzel', serif" font-size="30" fill="url(#gold)" letter-spacing="4" text-anchor="middle" font-weight="700">MODERN AESTHETICS</text>
+
+  <line x1="220" y1="605" x2="380" y2="605" stroke="url(#gold)" stroke-width="1.2"/>
+
+  <text x="300" y="645" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#94a3b8" letter-spacing="3" text-anchor="middle">TYPOGRAPHY, VOID &amp; FORM</text>
+  <text x="300" y="740" font-family="'Cinzel', serif" font-size="17" fill="#ffffff" letter-spacing="2" text-anchor="middle">HELENA MOREAU &amp; ZEYNEP ARSLAN</text>
+  <text x="300" y="825" font-family="'Cinzel', serif" font-size="10" fill="url(#gold)" letter-spacing="5" text-anchor="middle">PARIS • LONDON</text>
+</svg>

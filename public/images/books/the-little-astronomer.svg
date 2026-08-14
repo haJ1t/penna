@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e172a"/>
+      <stop offset="60%" stop-color="#080c18"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0bd"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#aa8210"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#sky)"/>
+  
+  <rect x="30" y="30" width="540" height="840" fill="none" stroke="url(#gold)" stroke-width="2" rx="10" opacity="0.6"/>
+
+  <!-- Stars & Moon & Telescope -->
+  <g transform="translate(300, 310)">
+    <!-- Saturn ring -->
+    <ellipse cx="60" cy="-60" rx="35" ry="12" fill="none" stroke="url(#gold)" stroke-width="1.5" transform="rotate(-25 60 -60)"/>
+    <circle cx="60" cy="-60" r="16" fill="#1e293b" stroke="url(#gold)" stroke-width="1"/>
+    <!-- Crescent Moon -->
+    <path d="M -70 -70 A 30 30 0 0 0 -50 -20 A 25 25 0 0 1 -70 -70 Z" fill="url(#gold)"/>
+    <!-- Stars -->
+    <polygon points="-20,-100 -17,-90 -7,-90 -15,-83 -12,-73 -20,-79 -28,-73 -25,-83 -33,-90 -23,-90" fill="#fff" opacity="0.8"/>
+    <polygon points="120,20 122,27 129,27 123,32 125,39 120,35 115,39 117,32 111,27 118,27" fill="url(#gold)" opacity="0.9"/>
+    <polygon points="-110,40 -108,45 -103,45 -107,48 -105,53 -110,50 -115,53 -113,48 -117,45 -112,45" fill="url(#gold)" opacity="0.7"/>
+    <!-- Brass Telescope on Tripod -->
+    <line x1="-30" y1="90" x2="30" y2="-10" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="40" x2="-40" y2="120" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="40" x2="40" y2="120" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="0" y1="40" x2="0" y2="120" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <text x="300" y="115" font-family="'Cinzel', serif" font-size="12" fill="url(#gold)" letter-spacing="6" text-anchor="middle">PENNA JUNIOR MASTERPIECE</text>
+
+  <text x="300" y="520" font-family="'Cinzel', serif" font-size="32" fill="#ffffff" letter-spacing="2" text-anchor="middle" font-weight="700">THE LITTLE</text>
+  <text x="300" y="565" font-family="'Cinzel', serif" font-size="32" fill="url(#gold)" letter-spacing="3" text-anchor="middle" font-weight="700">ASTRONOMER</text>
+  <text x="300" y="605" font-family="'Cinzel', serif" font-size="20" fill="#f3e5ab" letter-spacing="4" text-anchor="middle">&amp; THE GOLDEN STAR</text>
+
+  <line x1="200" y1="640" x2="400" y2="640" stroke="url(#gold)" stroke-width="1.2"/>
+
+  <text x="300" y="680" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#94a3b8" letter-spacing="2" text-anchor="middle">AN ILLUSTRATED COSMIC TALE</text>
+  <text x="300" y="755" font-family="'Cinzel', serif" font-size="18" fill="#ffffff" letter-spacing="2" text-anchor="middle">AYLIN SOYDAN</text>
+  <text x="300" y="785" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Illustrated by Marc Beaumont</text>
+  <text x="300" y="835" font-family="'Cinzel', serif" font-size="10" fill="url(#gold)" letter-spacing="4" text-anchor="middle">PENNA KIDS • LONDON</text>
+</svg>

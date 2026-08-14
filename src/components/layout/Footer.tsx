@@ -73,7 +73,6 @@ export function Footer() {
               <li><Link href="/store">{activeLang === 'tr' ? 'Tüm Kitaplar' : 'All Books'}</Link></li>
               <li><Link href="/authors">{activeLang === 'tr' ? 'Yazarlarımız' : 'Our Authors'}</Link></li>
               <li><Link href="/process">{activeLang === 'tr' ? 'Yayın Süreci' : 'Publishing Journey'}</Link></li>
-              <li><Link href="/calculator">{activeLang === 'tr' ? 'Maliyet Hesapla' : 'Cost Simulator'}</Link></li>
               <li><Link href="/about">{activeLang === 'tr' ? 'Hakkımızda' : 'About Us'}</Link></li>
               <li><Link href="/contact">{activeLang === 'tr' ? 'İletişim' : 'Contact'}</Link></li>
             </ul>

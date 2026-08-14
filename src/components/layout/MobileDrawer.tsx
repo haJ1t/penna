@@ -229,16 +229,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                       <span>{t.nav.publishingProcess}</span>
                     </span>
                   </Link>
-                  <Link
-                    href="/calculator"
-                    className="mobile-subnav-link"
-                    onClick={onClose}
-                  >
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <Calculator size={13} style={{ color: 'var(--gold-primary)' }} />
-                      <span>{t.nav.costCalculator}</span>
-                    </span>
-                  </Link>
+
                   <Link
                     href="/manuscript"
                     className="mobile-subnav-link"
@@ -326,20 +317,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
               </Link>
             </li>
 
-            {/* Cost Calculator */}
-            <li>
-              <Link
-                href="/calculator"
-                className={`mobile-nav-link ${pathname === '/calculator' ? 'active' : ''}`}
-                onClick={onClose}
-              >
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Calculator size={15} style={{ color: 'var(--gold-primary)' }} />
-                  <span>{t.nav.costCalculator}</span>
-                </span>
-                <ChevronRight size={15} style={{ opacity: 0.5 }} />
-              </Link>
-            </li>
+
 
             {/* About Us */}
             <li>

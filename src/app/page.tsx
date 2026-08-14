@@ -7,7 +7,6 @@ import { publishingServices } from '../data/services';
 import { books, Book, BookGenre } from '../data/books';
 import { authorTestimonials } from '../data/reviews';
 import { QuickViewModal } from '../components/store/QuickViewModal';
-import { CostCalculator } from '../components/publishing/CostCalculator';
 import {
   BookOpen,
   ArrowRight,
@@ -377,14 +376,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =========================================================================
-          SECTION 5: INTERACTIVE COST CALCULATOR
-          ========================================================================= */}
-      <section className="section-padding" style={{ background: '#06070a' }} aria-label="Publishing Cost Calculator">
-        <div className="container-custom">
-          <CostCalculator />
-        </div>
-      </section>
 
       {/* =========================================================================
           SECTION 6: EDITORIAL CONSULTATION & MANUSCRIPT CTA BANNER

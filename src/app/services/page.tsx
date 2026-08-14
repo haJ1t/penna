@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useLanguage, useCurrency } from '../../context';
 import { publishingServices, PublishingService } from '../../data/services';
 import { PublishingSteps } from '../../components/publishing/PublishingSteps';
-import { CostCalculator } from '../../components/publishing/CostCalculator';
 import {
   BookOpen,
   Globe,
@@ -113,7 +112,6 @@ export default function ServicesPage() {
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [showCalculator, setShowCalculator] = useState<boolean>(false);
 
   const filteredServices =
     activeCategory === 'all'
@@ -181,16 +179,6 @@ export default function ServicesPage() {
                 <Calendar size={18} />
                 <span>{t.hero.ctaConsultation || (activeLang === 'tr' ? 'Stratejik Randevu Al' : 'Book Consultation')}</span>
               </Link>
-
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={() => setShowCalculator(!showCalculator)}
-                id="services-hero-calc-toggle"
-              >
-                <Calculator size={18} />
-                <span>{activeLang === 'tr' ? 'Maliyet Simülatörü' : 'Cost Simulator'}</span>
-              </button>
             </div>
 
             {/* Trust Metrics Pill Strip */}
@@ -211,38 +199,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-
-      {/* =========================================================================
-          2. OPTIONAL COLLAPSIBLE COST SIMULATOR
-          ========================================================================= */}
-      {showCalculator && (
-        <section className="services-calculator-drawer" id="calculator-section-drawer">
-          <div className="container-custom">
-            <div className="calculator-wrapper-card">
-              <div className="calculator-header-bar">
-                <div>
-                  <h3 className="serif-title text-gold-light" style={{ margin: 0, fontSize: '1.4rem' }}>
-                    {activeLang === 'tr' ? 'Canlı Yayıncılık Maliyeti Simülatörü' : 'Interactive Publishing Cost Simulator'}
-                  </h3>
-                  <p style={{ margin: '0.3rem 0 0 0', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-                    {activeLang === 'tr'
-                      ? 'Sayfa sayısı, kapak türü ve ek hizmetlerinizi seçerek anında tahmini bütçenizi hesaplayın.'
-                      : 'Configure your page count, format, and bespoke services for instantaneous investment estimation.'}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowCalculator(false)}
-                  className="btn btn-outline-gold btn-sm"
-                >
-                  {activeLang === 'tr' ? 'Gizle ✕' : 'Close ✕'}
-                </button>
-              </div>
-              <CostCalculator />
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* =========================================================================
           3. CATEGORY FILTER TABS

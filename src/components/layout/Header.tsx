@@ -454,14 +454,6 @@ export function Header() {
         isOpen={isMobileDrawerOpen}
         onClose={() => setIsMobileDrawerOpen(false)}
       />
-
-      <style jsx>{`
-        @media (max-width: 1200px) {
-          .hide-on-mobile-action {
-            display: none !important;
-          }
-        }
-      `}</style>
     </>
   );
 }

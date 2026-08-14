@@ -125,22 +125,6 @@ export function TopBar() {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @media (max-width: 900px) {
-          .hide-on-tablet {
-            display: none !important;
-          }
-        }
-        @media (max-width: 640px) {
-          .hide-on-mobile {
-            display: none !important;
-          }
-          .topbar-center {
-            display: none;
-          }
-        }
-      `}</style>
     </div>
   );
 }

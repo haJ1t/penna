@@ -489,6 +489,27 @@
   gap: 1rem;
 }
 
+@media (max-width: 900px) {
+  .hide-on-tablet {
+    display: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+  .topbar-center {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  .hide-on-mobile-action {
+    display: none !important;
+  }
+}
+
 .topbar-left, .topbar-center, .topbar-right {
   display: flex;
   align-items: center;

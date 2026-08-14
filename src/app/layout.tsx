@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Cinzel, Plus_Jakarta_Sans } from 'next/font/google';
 import '../styles/globals.css';
 import { Providers } from './providers';
-import { TopBar, Header, Footer } from '../components/layout';
+import { Header, Footer } from '../components/layout';
 import { CartDrawer } from '../components/store/CartDrawer';
 import { GlobalJsonLd } from '../components/seo/JsonLd';
 
@@ -116,9 +116,6 @@ export default function RootLayout({
           <a href="#main-content" className="skip-to-content-btn">
             Skip to main content / Ana içeriğe atla
           </a>
-
-          {/* Top Bar for contact, shipping alerts, language & currency switchers */}
-          <TopBar />
 
           {/* Main Sticky Header with Mega Menu & Cart Trigger */}
           <Header />

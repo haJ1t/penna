@@ -31,8 +31,8 @@ const serviceIconsMap: Record<string, React.ReactNode> = {
 
 export function Header() {
   const pathname = usePathname();
-  const { lang, t, isHydrated: isLangHydrated } = useLanguage();
-  const { formatPrice, isHydrated: isCurrHydrated } = useCurrency();
+  const { lang, setLang, t, isHydrated: isLangHydrated } = useLanguage();
+  const { currency, setCurrency, formatPrice, isHydrated: isCurrHydrated } = useCurrency();
   const { totalCount, toggleCart, isHydrated: isCartHydrated } = useCart();
 
   const activeLang = isLangHydrated ? lang : 'tr';
@@ -179,6 +179,26 @@ export function Header() {
 
             {/* Right: Actions */}
             <div className="header-actions">
+              {/* Language Switcher */}
+              <div className="header-switchers hide-on-tablet" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginRight: '0.25rem' }}>
+                <button
+                  type="button"
+                  onClick={() => setCurrency(currency === 'GBP' ? 'TRY' : 'GBP')}
+                  className="topbar-toggle-btn"
+                  title={activeLang === 'tr' ? 'Para birimini değiştir' : 'Change currency'}
+                >
+                  {isCurrHydrated ? (currency === 'GBP' ? '£ GBP' : '₺ TRY') : '£ GBP'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang(activeLang === 'tr' ? 'en' : 'tr')}
+                  className="topbar-toggle-btn active"
+                  title={activeLang === 'tr' ? 'Switch to English' : 'Türkçeye geç'}
+                >
+                  {activeLang.toUpperCase()}
+                </button>
+              </div>
+
               <Link href="/store" className="header-icon-btn hide-on-mobile" title={activeLang === 'tr' ? 'Arama' : 'Search'}>
                 <Search size={16} />
               </Link>

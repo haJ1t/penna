@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage, useCurrency, useCart } from '../../context';
 import { publishingServices } from '../../data/services';
-import { genresList } from '../../data/books';
 import { PegasusLogo } from './PegasusLogo';
 import { MobileDrawer } from './MobileDrawer';
 import {
@@ -18,21 +17,16 @@ import {
   Palette,
   Sparkles,
   Crown,
-  Calculator,
-  Calendar,
-  Layers,
-  ArrowRight,
-  FileText,
-  Bookmark,
+  Search,
 } from 'lucide-react';
 
 const serviceIconsMap: Record<string, React.ReactNode> = {
-  BookOpen: <BookOpen size={20} />,
-  Globe: <Globe size={20} />,
-  Feather: <Feather size={20} />,
-  Palette: <Palette size={20} />,
-  Sparkles: <Sparkles size={20} />,
-  Crown: <Crown size={20} />,
+  BookOpen: <BookOpen size={18} />,
+  Globe: <Globe size={18} />,
+  Feather: <Feather size={18} />,
+  Palette: <Palette size={18} />,
+  Sparkles: <Sparkles size={18} />,
+  Crown: <Crown size={18} />,
 };
 
 export function Header() {
@@ -45,20 +39,14 @@ export function Header() {
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
-  const [isStoreDropdownOpen, setIsStoreDropdownOpen] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
 
   const megaMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const storeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Scroll detection for sticky header backdrop transition
+  // Scroll detection for header backdrop transition
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -69,14 +57,11 @@ export function Header() {
   // Close menus on route change
   useEffect(() => {
     setIsMegaMenuOpen(false);
-    setIsStoreDropdownOpen(false);
     setIsMobileDrawerOpen(false);
   }, [pathname]);
 
-  // Mega menu hover handlers with slight delay to prevent abrupt flashing
   const handleMegaMenuMouseEnter = () => {
     if (megaMenuTimeoutRef.current) clearTimeout(megaMenuTimeoutRef.current);
-    setIsStoreDropdownOpen(false);
     setIsMegaMenuOpen(true);
   };
 
@@ -86,370 +71,148 @@ export function Header() {
     }, 180);
   };
 
-  const handleStoreMenuMouseEnter = () => {
-    if (storeMenuTimeoutRef.current) clearTimeout(storeMenuTimeoutRef.current);
-    setIsMegaMenuOpen(false);
-    setIsStoreDropdownOpen(true);
-  };
-
-  const handleStoreMenuMouseLeave = () => {
-    storeMenuTimeoutRef.current = setTimeout(() => {
-      setIsStoreDropdownOpen(false);
-    }, 180);
-  };
-
-  // Close all open dropdowns on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsMegaMenuOpen(false);
-        setIsStoreDropdownOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  const isServicesActive =
-    pathname.startsWith('/services') || pathname === '/process' || pathname === '/calculator';
-  const isStoreActive = pathname.startsWith('/store');
-
   return (
     <>
-      <header
-        className={`header-root ${isScrolled ? 'header-scrolled' : 'header-unscrolled'}`}
-        role="banner"
-      >
+      <header className={`header-wrapper ${isScrolled ? 'header-scrolled' : ''}`}>
         <div className="container-custom">
           <div className="header-container">
-            {/* 1. Pegasus Brand Logo */}
-            <div className="header-brand">
-              <PegasusLogo size={isScrolled ? 'sm' : 'md'} />
+            {/* Left: Brand Logo */}
+            <div className="header-logo-col">
+              <PegasusLogo size="md" />
             </div>
 
-            {/* 2. Desktop Navigation Menu */}
-            <nav className="nav-menu-desktop" aria-label="Main Navigation">
-              {/* Home */}
-              <div className="nav-item">
-                <Link
-                  href="/"
-                  className={`nav-link-btn ${pathname === '/' ? 'active' : ''}`}
-                >
-                  {t.nav.home}
-                </Link>
-              </div>
+            {/* Center: Main Navigation */}
+            <nav className="header-nav-col hide-on-tablet" aria-label="Main Navigation">
+              <ul className="nav-menu">
+                <li className="nav-link-item">
+                  <Link href="/" className={`nav-link ${pathname === '/' ? 'active' : ''}`}>
+                    {activeLang === 'tr' ? 'ANA SAYFA' : 'HOME'}
+                  </Link>
+                </li>
 
-              {/* Publishing Services with Mega Menu */}
-              <div
-                className={`nav-item ${isMegaMenuOpen ? 'open' : ''}`}
-                onMouseEnter={handleMegaMenuMouseEnter}
-                onMouseLeave={handleMegaMenuMouseLeave}
-              >
-                <Link
-                  href="/services"
-                  className={`nav-link-btn ${isServicesActive ? 'active' : ''}`}
-                  onClick={(e) => {
-                    // Allow navigating to /services on click
-                  }}
-                  aria-expanded={isMegaMenuOpen}
-                  aria-haspopup="true"
-                >
-                  <span>{t.nav.services}</span>
-                  <ChevronDown
-                    size={14}
-                    style={{
-                      transform: isMegaMenuOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform var(--transition-fast)',
-                    }}
-                  />
-                </Link>
+                <li className="nav-link-item">
+                  <Link href="/store" className={`nav-link ${pathname.startsWith('/store') ? 'active' : ''}`}>
+                    {activeLang === 'tr' ? 'KİTAPLAR' : 'BOOKSTORE'}
+                  </Link>
+                </li>
 
-                {/* MEGA MENU PANEL */}
-                {isMegaMenuOpen && (
-                  <div
-                    className="megamenu-overlay-panel"
-                    role="menu"
-                    aria-label="Publishing Services Dropdown"
+                {/* Mega Menu Trigger for Publishing Services */}
+                <li
+                  className="nav-link-item"
+                  onMouseEnter={handleMegaMenuMouseEnter}
+                  onMouseLeave={handleMegaMenuMouseLeave}
+                >
+                  <Link
+                    href="/services"
+                    className={`nav-link ${pathname.startsWith('/services') ? 'active' : ''}`}
                   >
-                    {/* Header bar inside mega menu */}
-                    <div className="megamenu-header">
-                      <div>
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem',
-                            marginBottom: '0.25rem',
-                          }}
-                        >
-                          <span className="badge badge-gold" style={{ fontSize: '0.65rem' }}>
-                            MAYFAIR &amp; NİŞANTAŞI
-                          </span>
-                          <span
-                            className="serif-title text-gold-light"
-                            style={{ fontSize: '1.05rem', fontWeight: 700 }}
-                          >
-                            {activeLang === 'tr'
-                              ? 'Prestij Yayıncılık Hizmetleri'
-                              : 'Prestige Publishing Suite'}
-                          </span>
-                        </div>
-                        <p
-                          style={{
-                            fontSize: '0.8rem',
-                            color: 'var(--text-muted)',
-                            margin: 0,
-                          }}
-                        >
-                          {activeLang === 'tr'
-                            ? 'Uluslararası standartlarda editoryal, tasarım, baskı ve 140+ ülkede küresel dağıtım.'
-                            : 'International editorial refinement, bespoke design, luxury print, and global distribution in 140+ countries.'}
-                        </p>
-                      </div>
+                    <span>{activeLang === 'tr' ? 'YAYINCILIK HİZMETLERİ' : 'PUBLISHING SERVICES'}</span>
+                    <ChevronDown size={14} style={{ opacity: 0.7 }} />
+                  </Link>
 
-                      <Link
-                        href="/services"
-                        className="btn btn-outline-gold btn-sm"
-                        style={{ fontSize: '0.8rem', padding: '0.45rem 0.9rem' }}
-                      >
-                        <span>{t.nav.allServices}</span>
-                        <ArrowRight size={13} />
-                      </Link>
-                    </div>
+                  {/* Mega Menu Overlay */}
+                  {isMegaMenuOpen && (
+                    <div className="mega-menu-overlay" role="region" aria-label="Publishing Services Menu">
+                      <div className="container-custom">
+                        <div className="mega-menu-grid">
+                          {publishingServices.map((srv) => (
+                            <Link
+                              key={srv.id}
+                              href={`/services/${srv.slug}`}
+                              className="mega-service-item"
+                            >
+                              <div className="mega-service-icon">
+                                {serviceIconsMap[srv.icon] || <BookOpen size={18} />}
+                              </div>
+                              <div>
+                                <h4 className="mega-service-title">{srv.title[activeLang] || srv.title.tr}</h4>
+                                <p className="mega-service-desc">{srv.shortDescription[activeLang] || srv.shortDescription.tr}</p>
+                                <span className="mega-service-price">
+                                  {activeLang === 'tr' ? 'Başlangıç: ' : 'From: '}
+                                  {isCurrHydrated ? formatPrice(srv.startingPriceGBP, srv.startingPriceTRY) : `£${srv.startingPriceGBP}`}
+                                </span>
+                              </div>
+                            </Link>
+                          ))}
 
-                    {/* 6 Core Publishing Services Grid */}
-                    <div className="megamenu-grid">
-                      {publishingServices.slice(0, 6).map((service) => {
-                        const icon =
-                          serviceIconsMap[service.icon] || <BookOpen size={20} />;
-                        const formattedPrice = isCurrHydrated
-                          ? formatPrice(service.startingPriceGBP, service.startingPriceTRY)
-                          : `£${service.startingPriceGBP}`;
-
-                        return (
-                          <Link
-                            key={service.id}
-                            href={`/services/${service.slug}`}
-                            className="megamenu-item-card"
-                            role="menuitem"
-                          >
-                            <div className="megamenu-item-icon">{icon}</div>
-                            <h4 className="megamenu-item-title">
-                              {service.title[activeLang]}
-                            </h4>
-                            <p className="megamenu-item-desc">
-                              {service.shortDescription[activeLang]}
-                            </p>
-                            <div className="megamenu-item-price">
-                              <span>
-                                {activeLang === 'tr' ? 'Başlangıç' : 'From'}:{' '}
-                                <strong style={{ color: 'var(--gold-light)' }}>
-                                  {formattedPrice}
-                                </strong>
-                              </span>
-                              <ArrowRight size={13} style={{ opacity: 0.7 }} />
+                          {/* Promo Action Box */}
+                          <div className="mega-promo-box">
+                            <div>
+                              <h4 className="mega-promo-title">
+                                {activeLang === 'tr' ? 'El Yazmanızı Değerlendirelim' : 'Manuscript Appraisal'}
+                              </h4>
+                              <p className="mega-promo-desc">
+                                {activeLang === 'tr'
+                                  ? 'Eserinizi Londra editörlerimiz incelesin, 48 saat içinde yayın teklifinizi hazırlayalım.'
+                                  : 'Our London editorial team will review your manuscript and prepare a tailored publishing proposal within 48 hours.'}
+                              </p>
                             </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-
-                    {/* Bottom Action / Quick Links Bar */}
-                    <div className="megamenu-footer-bar">
-                      <div className="megamenu-footer-links">
-                        <Link href="/process" className="megamenu-footer-link">
-                          <Layers size={14} style={{ color: 'var(--gold-primary)' }} />
-                          <span>{t.nav.publishingProcess}</span>
-                        </Link>
-                        <Link href="/calculator" className="megamenu-footer-link">
-                          <Calculator size={14} style={{ color: 'var(--gold-primary)' }} />
-                          <span>{t.nav.costCalculator}</span>
-                        </Link>
-                        <Link href="/manuscript" className="megamenu-footer-link">
-                          <FileText size={14} style={{ color: 'var(--gold-primary)' }} />
-                          <span>{t.nav.submitManuscript}</span>
-                        </Link>
+                            <Link href="/manuscript" className="btn btn-gold btn-sm">
+                              {activeLang === 'tr' ? 'DOSYA GÖNDER' : 'SUBMIT MANUSCRIPT'}
+                            </Link>
+                          </div>
+                        </div>
                       </div>
-
-                      <Link
-                        href="/consultation"
-                        className="btn btn-gold btn-sm"
-                        style={{ fontSize: '0.8rem', padding: '0.45rem 1rem' }}
-                      >
-                        <Calendar size={13} />
-                        <span>{t.nav.bookConsultation}</span>
-                      </Link>
                     </div>
-                  </div>
-                )}
-              </div>
+                  )}
+                </li>
 
-              {/* Bookstore & Catalog with Dropdown */}
-              <div
-                className={`nav-item ${isStoreDropdownOpen ? 'open' : ''}`}
-                onMouseEnter={handleStoreMenuMouseEnter}
-                onMouseLeave={handleStoreMenuMouseLeave}
-              >
-                <Link
-                  href="/store"
-                  className={`nav-link-btn ${isStoreActive ? 'active' : ''}`}
-                  aria-expanded={isStoreDropdownOpen}
-                  aria-haspopup="true"
-                >
-                  <span>{t.nav.bookstore}</span>
-                  <ChevronDown
-                    size={14}
-                    style={{
-                      transform: isStoreDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform var(--transition-fast)',
-                    }}
-                  />
-                </Link>
+                <li className="nav-link-item">
+                  <Link href="/authors" className={`nav-link ${pathname === '/authors' ? 'active' : ''}`}>
+                    {activeLang === 'tr' ? 'YAZARLAR' : 'AUTHORS'}
+                  </Link>
+                </li>
 
-                {/* Bookstore Genre Dropdown */}
-                {isStoreDropdownOpen && (
-                  <div
-                    className="dropdown-menu-card"
-                    role="menu"
-                    aria-label="Bookstore Genres"
-                  >
-                    <Link
-                      href="/store"
-                      className="dropdown-item-link highlight"
-                      role="menuitem"
-                    >
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <Bookmark size={14} style={{ color: 'var(--gold-primary)' }} />
-                        <span>{t.storeSection.viewFullCatalog}</span>
-                      </span>
-                      <ArrowRight size={13} />
-                    </Link>
+                <li className="nav-link-item">
+                  <Link href="/about" className={`nav-link ${pathname === '/about' ? 'active' : ''}`}>
+                    {activeLang === 'tr' ? 'HAKKIMIZDA' : 'ABOUT'}
+                  </Link>
+                </li>
 
-                    <div
-                      style={{
-                        height: '1px',
-                        background: 'rgba(212, 175, 55, 0.12)',
-                        margin: '0.4rem 0',
-                      }}
-                    />
-
-                    {genresList.map((g) => {
-                      const genreLabel =
-                        (t.storeSection as Record<string, string>)[g.labelKey] || g.key;
-                      return (
-                        <Link
-                          key={g.key}
-                          href={`/store?genre=${g.key}`}
-                          className="dropdown-item-link"
-                          role="menuitem"
-                        >
-                          <span>{genreLabel}</span>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-dim)' }}>
-                            →
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              {/* 7-Step Publishing Journey */}
-              <div className="nav-item">
-                <Link
-                  href="/process"
-                  className={`nav-link-btn ${pathname === '/process' ? 'active' : ''}`}
-                >
-                  {t.nav.publishingProcess}
-                </Link>
-              </div>
-
-              {/* Authors */}
-              <div className="nav-item">
-                <Link
-                  href="/authors"
-                  className={`nav-link-btn ${pathname === '/authors' ? 'active' : ''}`}
-                >
-                  {t.nav.authors}
-                </Link>
-              </div>
-
-              {/* Cost Calculator */}
-              <div className="nav-item">
-                <Link
-                  href="/calculator"
-                  className={`nav-link-btn ${pathname === '/calculator' ? 'active' : ''}`}
-                >
-                  <Calculator size={13} style={{ color: 'var(--gold-primary)' }} />
-                  <span>{t.nav.costCalculator}</span>
-                </Link>
-              </div>
-
-              {/* About Us */}
-              <div className="nav-item">
-                <Link
-                  href="/about"
-                  className={`nav-link-btn ${pathname === '/about' ? 'active' : ''}`}
-                >
-                  {t.nav.about}
-                </Link>
-              </div>
-
-              {/* Contact */}
-              <div className="nav-item">
-                <Link
-                  href="/contact"
-                  className={`nav-link-btn ${pathname === '/contact' ? 'active' : ''}`}
-                >
-                  {t.nav.contact}
-                </Link>
-              </div>
+                <li className="nav-link-item">
+                  <Link href="/contact" className={`nav-link ${pathname === '/contact' ? 'active' : ''}`}>
+                    {activeLang === 'tr' ? 'İLETİŞİM' : 'CONTACT'}
+                  </Link>
+                </li>
+              </ul>
             </nav>
 
-            {/* 3. Header Right Actions (Consultation CTA + Cart Trigger + Hamburger) */}
-            <div className="header-actions-group">
-              {/* Free Consultation CTA */}
-              <Link
-                href="/consultation"
-                className="btn btn-gold btn-sm hide-on-mobile-action"
-                title={t.nav.bookConsultation}
-              >
-                <Calendar size={14} />
-                <span>{t.nav.bookConsultation}</span>
+            {/* Right: Actions */}
+            <div className="header-actions">
+              <Link href="/store" className="header-icon-btn hide-on-mobile" title={activeLang === 'tr' ? 'Arama' : 'Search'}>
+                <Search size={16} />
               </Link>
 
-              {/* Cart Drawer Trigger */}
               <button
                 type="button"
+                className="header-icon-btn"
                 onClick={toggleCart}
-                className="cart-icon-btn"
-                aria-label={`Shopping Cart with ${isCartHydrated ? totalCount : 0} items`}
-                title={t.cart.title}
+                aria-label="Shopping Bag"
               >
-                <ShoppingBag size={20} />
+                <ShoppingBag size={17} />
                 {isCartHydrated && totalCount > 0 && (
-                  <span className="cart-count-badge" aria-hidden="true">
-                    {totalCount > 99 ? '99+' : totalCount}
-                  </span>
+                  <span className="cart-count-badge">{totalCount}</span>
                 )}
               </button>
 
-              {/* Mobile Hamburger Button */}
+              <Link href="/consultation" className="btn btn-gold-outline btn-sm hide-on-tablet">
+                {activeLang === 'tr' ? 'ÜCRETSİZ DANIŞMANLIK' : 'FREE CONSULTATION'}
+              </Link>
+
               <button
                 type="button"
+                className="header-icon-btn mobile-menu-btn"
                 onClick={() => setIsMobileDrawerOpen(true)}
-                className="hamburger-btn"
-                aria-label="Open Mobile Navigation Menu"
-                aria-expanded={isMobileDrawerOpen}
+                aria-label="Open Menu"
               >
-                <Menu size={22} />
+                <Menu size={20} />
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* 4. Mobile Drawer Component */}
+      {/* Mobile Drawer Navigation */}
       <MobileDrawer
         isOpen={isMobileDrawerOpen}
         onClose={() => setIsMobileDrawerOpen(false)}

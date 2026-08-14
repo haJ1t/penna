@@ -1,72 +1,67 @@
 @import "./components.css";
 
 :root {
-  /* ==================== COLOR PALETTE: BLACK + GOLD + WHITE ==================== */
-  /* Background obsidian layers */
-  --bg-main: #0a0d14;
-  --bg-surface: #121722;
-  --bg-card: #151b27;
-  --bg-elevated: #1a2232;
-  --bg-card-hover: #1e273a;
-  --bg-glass: rgba(18, 23, 34, 0.78);
-  --bg-glass-heavy: rgba(10, 13, 20, 0.92);
-  --bg-glass-input: rgba(21, 27, 39, 0.85);
+  /* ==================== COLOR PALETTE: REFINED QUIET LUXURY (BLACK + GOLD + WHITE) ==================== */
+  /* Pure Obsidian & Deep Charcoal Layers */
+  --bg-main: #07080a;
+  --bg-surface: #0e1118;
+  --bg-card: #121620;
+  --bg-elevated: #181e2b;
+  --bg-card-hover: #1b2230;
+  --bg-glass: rgba(14, 17, 24, 0.85);
+  --bg-glass-heavy: rgba(7, 8, 10, 0.95);
+  --bg-glass-input: rgba(18, 22, 32, 0.9);
 
-  /* Prestige Penna Gold System */
-  --gold-primary: #d4af37;
-  --gold-light: #f3e5ab;
-  --gold-dark: #997a15;
-  --gold-accent: #e5c158;
-  --gold-metallic: #c29b27;
-  --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #997a15 100%);
-  --gold-gradient-horizontal: linear-gradient(90deg, #f3e5ab 0%, #d4af37 50%, #e5c158 100%);
-  --gold-gradient-subtle: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0) 100%);
-  --gold-gradient-card: linear-gradient(145deg, rgba(21, 27, 39, 0.95) 0%, rgba(18, 23, 34, 0.98) 100%);
-  --gold-glow: rgba(212, 175, 55, 0.2);
-  --gold-glow-strong: rgba(212, 175, 55, 0.45);
-  --gold-glow-soft: rgba(212, 175, 55, 0.08);
+  /* Refined Champagne Gold System (Natural, Warm & Prestigious) */
+  --gold-primary: #c5a880;
+  --gold-light: #dfcaaa;
+  --gold-dark: #8e734c;
+  --gold-accent: #d4af37;
+  --gold-metallic: #b59567;
+  --gold-gradient: linear-gradient(135deg, #dfcaaa 0%, #c5a880 50%, #8e734c 100%);
+  --gold-gradient-horizontal: linear-gradient(90deg, #dfcaaa 0%, #c5a880 50%, #d4af37 100%);
+  --gold-gradient-subtle: linear-gradient(180deg, rgba(197, 168, 128, 0.08) 0%, rgba(197, 168, 128, 0) 100%);
+  --gold-glow: rgba(197, 168, 128, 0.12);
+  --gold-glow-soft: rgba(197, 168, 128, 0.05);
 
   /* Typography & High-Legibility Neutrals */
   --text-white: #ffffff;
-  --text-silver: #cbd5e1;
-  --text-muted: #8492a6;
-  --text-dim: #64748b;
-  --text-gold: #d4af37;
-  --text-gold-light: #f3e5ab;
+  --text-silver: #c5cbd4;
+  --text-muted: #848f9f;
+  --text-dim: #5a6474;
+  --text-gold: #c5a880;
+  --text-gold-light: #dfcaaa;
 
-  /* Architectural Borders */
-  --border-subtle: rgba(212, 175, 55, 0.18);
-  --border-glow: rgba(212, 175, 55, 0.4);
-  --border-card: rgba(212, 175, 55, 0.14);
-  --border-card-hover: rgba(212, 175, 55, 0.45);
-  --border-dark: #242f44;
-  --border-white-faint: rgba(255, 255, 255, 0.08);
+  /* Architectural Clean Lines & Borders */
+  --border-subtle: rgba(197, 168, 128, 0.16);
+  --border-glow: rgba(197, 168, 128, 0.35);
+  --border-card: rgba(255, 255, 255, 0.07);
+  --border-card-hover: rgba(197, 168, 128, 0.3);
+  --border-dark: #1b212d;
+  --border-white-faint: rgba(255, 255, 255, 0.05);
 
-  /* Geometry & Radii */
+  /* Geometry & Radii (Crisp, High-Fashion Editorial) */
   --radius-xs: 2px;
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
-  /* Shadows & Depth */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(212, 175, 55, 0.08);
-  --shadow-gold-sm: 0 0 12px rgba(212, 175, 55, 0.25);
-  --shadow-gold-lg: 0 0 25px rgba(212, 175, 55, 0.35);
+  /* Natural Deep Diffuse Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.75);
+  --shadow-book: 0 12px 32px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.4);
 
   /* Micro-Transitions */
   --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-luxury: 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-luxury: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Typography Stacks */
   --font-serif: 'Cinzel', 'Spectral', 'Georgia', 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 /* ==================== GLOBAL RESET & FOUNDATION ==================== */
@@ -95,7 +90,7 @@ body {
   position: relative;
 }
 
-/* Luxury Grain & Ambient Background Texture */
+/* Atmospheric Ambient Background */
 body::before {
   content: '';
   position: fixed;
@@ -104,13 +99,12 @@ body::before {
   width: 100%;
   height: 100%;
   background: 
-    radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.035) 0%, transparent 40%),
-    radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.03) 0%, transparent 45%);
+    radial-gradient(circle at 50% 0%, rgba(197, 168, 128, 0.04) 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(197, 168, 128, 0.02) 0%, transparent 40%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Main Layout Wrapper */
 #__next, main {
   position: relative;
   z-index: 1;
@@ -120,17 +114,18 @@ body::before {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif), Georgia, serif;
   color: var(--text-white);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h1 {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  letter-spacing: 0.03em;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
 }
 
 h3 {
@@ -146,8 +141,8 @@ h5 {
 }
 
 h6 {
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -186,13 +181,13 @@ input, select, textarea {
 
 /* ==================== LUXURY SELECTION & SCROLLBAR ==================== */
 ::selection {
-  background: rgba(212, 175, 55, 0.35);
+  background: rgba(197, 168, 128, 0.25);
   color: var(--text-white);
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -200,9 +195,8 @@ input, select, textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #242f44;
+  background: #1e2430;
   border-radius: var(--radius-full);
-  border: 2px solid var(--bg-main);
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -212,39 +206,33 @@ input, select, textarea {
 /* ==================== COMMON UTILITY CLASSES ==================== */
 .container-custom {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1240px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
 @media (min-width: 768px) {
   .container-custom {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-@media (min-width: 1440px) {
-  .container-custom {
-    max-width: 1380px;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
 .section-padding {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
 }
 
 @media (min-width: 768px) {
   .section-padding {
-    padding-top: 7rem;
-    padding-bottom: 7rem;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
   }
 }
 
 .section-padding-sm {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
 }

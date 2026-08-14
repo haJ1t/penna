@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Primary Luxury Gold Gradient -->
+    <linearGradient id="pennaGoldPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C4" />
+      <stop offset="25%" stop-color="#F3E5AB" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="75%" stop-color="#B8860B" />
+      <stop offset="100%" stop-color="#8F6E0F" />
+    </linearGradient>
+
+    <!-- Secondary Bright Gold Highlight -->
+    <linearGradient id="pennaGoldLight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="50%" stop-color="#FDF6D8" />
+      <stop offset="100%" stop-color="#E5C158" />
+    </linearGradient>
+
+    <!-- Deep Metallic Gold Accent -->
+    <linearGradient id="pennaGoldDeep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5C158" />
+      <stop offset="60%" stop-color="#C29B27" />
+      <stop offset="100%" stop-color="#6E5104" />
+    </linearGradient>
+
+    <!-- Subtle Radial Aura Glow -->
+    <radialGradient id="pennaGlowAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.25" />
+      <stop offset="60%" stop-color="#D4AF37" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Drop Shadow Filter for Luxury Depth -->
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Golden Glow Background -->
+  <circle cx="250" cy="250" r="230" fill="url(#pennaGlowAura)" />
+
+  <!-- Outer Royal Crest Filigree & Ring -->
+  <circle cx="250" cy="250" r="235" stroke="url(#pennaGoldPrimary)" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 4" />
+  <circle cx="250" cy="250" r="226" stroke="url(#pennaGoldLight)" stroke-width="1.5" stroke-opacity="0.75" />
+  <circle cx="250" cy="250" r="218" stroke="url(#pennaGoldPrimary)" stroke-width="0.75" stroke-opacity="0.3" />
+
+  <!-- Cardinal Luxury Accents (North, South, East, West Diamonds) -->
+  <path d="M250 14 L254 22 L250 30 L246 22 Z" fill="url(#pennaGoldLight)" />
+  <path d="M250 470 L254 478 L250 486 L246 478 Z" fill="url(#pennaGoldLight)" />
+  <path d="M14 250 L22 246 L30 250 L22 254 Z" fill="url(#pennaGoldLight)" />
+  <path d="M470 250 L478 246 L486 250 L478 254 Z" fill="url(#pennaGoldLight)" />
+
+  <!-- Eight-Point Star at Crown -->
+  <g transform="translate(250, 48) scale(0.8)">
+    <path d="M0 -15 L3 -4 L14 -3 L6 4 L9 15 L0 8 L-9 15 L-6 4 L-14 -3 L-3 -4 Z" fill="url(#pennaGoldLight)" />
+    <circle cx="0" cy="0" r="2" fill="#FFFFFF" />
+  </g>
+
+  <!-- Main Emblem Group -->
+  <g id="crest-artwork" filter="url(#goldGlow)">
+    
+    <!-- ==================== PEGASUS / NOBLE STALLION ==================== -->
+    <!-- Majestic Rearing Pegasus Head, Neck & Mane -->
+    <g id="pegasus-figure">
+      <!-- Muzzle and Forehead -->
+      <path d="M250 135 
+               C258 128, 275 125, 290 132 
+               C302 138, 312 148, 320 162 
+               C326 172, 332 188, 332 202 
+               C332 215, 325 228, 312 238 
+               C298 248, 275 258, 250 262 
+               C242 263, 235 260, 230 254 
+               C220 242, 222 222, 234 205 
+               C244 191, 248 178, 246 162 
+               C244 150, 246 140, 250 135 Z" 
+            fill="url(#pennaGoldPrimary)" />
+
+      <!-- Pegasus Horse Snout & Jaw Detail -->
+      <path d="M305 158 
+               C320 152, 345 160, 355 174 
+               C362 184, 360 196, 348 204 
+               C338 210, 324 208, 315 200 
+               C308 194, 305 180, 305 158 Z" 
+            fill="url(#pennaGoldLight)" />
+
+      <path d="M338 185 C344 186, 348 190, 346 193 C344 196, 338 195, 334 192 Z" fill="url(#pennaGoldDeep)" /> <!-- Nostril -->
+      <path d="M312 165 C316 163, 320 166, 319 170 C317 173, 312 173, 310 169 Z" fill="#0A0D14" /> <!-- Noble Eye -->
+      <circle cx="313" cy="166" r="1.2" fill="#FFF3C4" /> <!-- Eye Glisten -->
+
+      <!-- Pegasus Alert Ears -->
+      <path d="M280 120 C285 105, 298 96, 302 98 C306 102, 300 118, 292 128 Z" fill="url(#pennaGoldLight)" />
+      <path d="M268 124 C272 110, 282 104, 286 106 C288 110, 284 122, 278 130 Z" fill="url(#pennaGoldPrimary)" opacity="0.85" />
+
+      <!-- Flowing Golden Mane (Dynamic Editorial Strands) -->
+      <path d="M276 130 C265 115, 245 112, 230 118 C242 128, 252 145, 256 160 Z" fill="url(#pennaGoldLight)" />
+      <path d="M260 148 C245 135, 224 136, 210 144 C224 154, 236 170, 242 188 Z" fill="url(#pennaGoldPrimary)" />
+      <path d="M246 172 C230 160, 208 162, 194 172 C210 182, 222 200, 228 218 Z" fill="url(#pennaGoldLight)" />
+      <path d="M234 200 C218 190, 198 194, 184 206 C200 214, 212 232, 218 250 Z" fill="url(#pennaGoldPrimary)" />
+      <path d="M224 230 C210 222, 190 228, 178 242 C194 248, 206 264, 212 280 Z" fill="url(#pennaGoldDeep)" />
+
+      <!-- Celestial Wing (Left Wing - Majestic Spread) -->
+      <g id="pegasus-wing-left">
+        <!-- Main Wing Arc -->
+        <path d="M235 210 
+                 C210 170, 175 130, 120 105 
+                 C105 98, 92 102, 85 112 
+                 C80 120, 84 132, 96 142 
+                 C125 166, 160 205, 195 248 
+                 C208 265, 220 278, 230 286 Z" 
+              fill="url(#pennaGoldLight)" />
+
+        <!-- Primary Feather 1 (Top Quill) -->
+        <path d="M120 105 C145 118, 178 142, 205 180 C190 172, 160 152, 130 135 C110 123, 98 114, 85 112 C95 106, 108 102, 120 105 Z" fill="url(#pennaGoldLight)" />
+        <!-- Primary Feather 2 -->
+        <path d="M96 142 C125 162, 165 195, 190 235 C175 224, 145 198, 115 175 C95 160, 85 150, 78 152 C82 144, 88 138, 96 142 Z" fill="url(#pennaGoldPrimary)" />
+        <!-- Primary Feather 3 -->
+        <path d="M86 178 C115 200, 155 235, 178 275 C162 262, 132 235, 105 212 C88 198, 76 190, 70 194 C74 185, 80 180, 86 178 Z" fill="url(#pennaGoldLight)" />
+        <!-- Primary Feather 4 -->
+        <path d="M78 218 C105 240, 142 272, 165 310 C150 298, 122 272, 98 252 C84 240, 72 234, 68 238 C70 230, 74 224, 78 218 Z" fill="url(#pennaGoldPrimary)" />
+        <!-- Primary Feather 5 -->
+        <path d="M76 258 C100 278, 132 308, 152 340 C140 330, 115 306, 94 288 C82 278, 72 274, 68 278 C70 270, 73 264, 76 258 Z" fill="url(#pennaGoldDeep)" />
+      </g>
+
+      <!-- Celestial Wing (Right Wing - Symmetrical Depth) -->
+      <g id="pegasus-wing-right" opacity="0.95">
+        <path d="M265 210 
+                 C290 170, 325 130, 380 105 
+                 C395 98, 408 102, 415 112 
+                 C420 120, 416 132, 404 142 
+                 C375 166, 340 205, 305 248 
+                 C292 265, 280 278, 270 286 Z" 
+              fill="url(#pennaGoldLight)" />
+
+        <path d="M380 105 C355 118, 322 142, 295 180 C310 172, 340 152, 370 135 C390 123, 402 114, 415 112 C405 106, 392 102, 380 105 Z" fill="url(#pennaGoldLight)" />
+        <path d="M404 142 C375 162, 335 195, 310 235 C325 224, 355 198, 385 175 C405 160, 415 150, 422 152 C418 144, 412 138, 404 142 Z" fill="url(#pennaGoldPrimary)" />
+        <path d="M414 178 C385 200, 345 235, 322 275 C338 262, 368 235, 395 212 C412 198, 424 190, 430 194 C426 185, 420 180, 414 178 Z" fill="url(#pennaGoldLight)" />
+        <path d="M422 218 C395 240, 358 272, 335 310 C350 298, 378 272, 402 252 C416 240, 428 234, 432 238 C430 230, 426 224, 422 218 Z" fill="url(#pennaGoldPrimary)" />
+        <path d="M424 258 C400 278, 368 308, 348 340 C360 330, 385 306, 406 288 C418 278, 428 274, 432 278 C430 270, 427 264, 424 258 Z" fill="url(#pennaGoldDeep)" />
+      </g>
+    </g>
+
+    <!-- ==================== OPEN BOOK OF KNOWLEDGE ==================== -->
+    <g id="open-book-crest" transform="translate(0, 10)">
+      <!-- Book Spine & Center Binding Ribbon -->
+      <path d="M250 320 L250 415 L247 415 L247 320 Z" fill="url(#pennaGoldLight)" />
+      
+      <!-- Book Bookmark Ribbon Flowing Down -->
+      <path d="M248 340 L252 340 L255 435 L250 428 L245 435 Z" fill="url(#pennaGoldLight)" />
+
+      <!-- Left Pages Stack (Curving Grand Folio) -->
+      <!-- Back Foundation Page -->
+      <path d="M248 405 
+               C205 398, 145 392, 90 412 
+               C85 414, 82 410, 84 405 
+               C98 375, 140 355, 248 348 Z" 
+            fill="url(#pennaGoldDeep)" opacity="0.6" />
+
+      <!-- Middle Page 1 -->
+      <path d="M248 395 
+               C200 386, 142 380, 95 398 
+               C90 400, 88 396, 90 392 
+               C108 360, 155 342, 248 335 Z" 
+            fill="url(#pennaGoldPrimary)" opacity="0.85" />
+
+      <!-- Top Primary Left Page -->
+      <path d="M248 382 
+               C195 372, 138 366, 102 382 
+               C96 384, 94 380, 97 375 
+               C118 342, 168 326, 248 320 Z" 
+            fill="url(#pennaGoldLight)" />
+
+      <!-- Left Page Internal Text / Foil Filigree Lines -->
+      <path d="M125 368 C158 354, 198 350, 236 352" stroke="url(#pennaGoldDeep)" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+      <path d="M132 376 C162 364, 198 360, 236 363" stroke="url(#pennaGoldDeep)" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+
+      <!-- Right Pages Stack (Symmetrical Grand Folio) -->
+      <!-- Back Foundation Page -->
+      <path d="M252 405 
+               C295 398, 355 392, 410 412 
+               C415 414, 418 410, 416 405 
+               C402 375, 360 355, 252 348 Z" 
+            fill="url(#pennaGoldDeep)" opacity="0.6" />
+
+      <!-- Middle Page 1 -->
+      <path d="M252 395 
+               C300 386, 358 380, 405 398 
+               C410 400, 412 396, 410 392 
+               C392 360, 345 342, 252 335 Z" 
+            fill="url(#pennaGoldPrimary)" opacity="0.85" />
+
+      <!-- Top Primary Right Page -->
+      <path d="M252 382 
+               C305 372, 362 366, 398 382 
+               C404 384, 406 380, 403 375 
+               C382 342, 332 326, 252 320 Z" 
+            fill="url(#pennaGoldLight)" />
+
+      <!-- Right Page Internal Text / Foil Filigree Lines -->
+      <path d="M264 352 C302 350, 342 354, 375 368" stroke="url(#pennaGoldDeep)" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+      <path d="M264 363 C302 360, 338 364, 368 376" stroke="url(#pennaGoldDeep)" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+    </g>
+
+    <!-- Base Laurel Branches / Wreath Supporting the Book -->
+    <g id="laurel-wreath" transform="translate(0, 10)">
+      <!-- Left Laurel Spray -->
+      <path d="M175 425 C150 422, 125 410, 105 395 C108 405, 115 418, 128 426 C145 436, 165 440, 190 442 Z" fill="url(#pennaGoldLight)" />
+      <path d="M140 436 C120 435, 100 428, 85 418 C90 426, 98 436, 110 442 C125 450, 145 452, 168 450 Z" fill="url(#pennaGoldPrimary)" />
+      <!-- Right Laurel Spray -->
+      <path d="M325 425 C350 422, 375 410, 395 395 C392 405, 385 418, 372 426 C355 436, 335 440, 310 442 Z" fill="url(#pennaGoldLight)" />
+      <path d="M360 436 C380 435, 400 428, 415 418 C410 426, 402 436, 390 442 C375 450, 355 452, 332 450 Z" fill="url(#pennaGoldPrimary)" />
+      
+      <!-- Central Laurel Knot / Diamond -->
+      <polygon points="250,442 256,450 250,458 244,450" fill="url(#pennaGoldLight)" />
+    </g>
+  </g>
+</svg>

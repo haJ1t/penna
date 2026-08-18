@@ -377,11 +377,11 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
               <Phone size={12} style={{ color: 'var(--gold-primary)' }} />
-              <span>+44 (0)20 7946 0912 / +90 212 345 67 89</span>
+              <span>+44 20 4615 6000 / +90 212 900 5000</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.2rem' }}>
               <Mail size={12} style={{ color: 'var(--gold-primary)' }} />
-              <span>editorial@pennabooks.com</span>
+              <span>info@pennabooks.com</span>
             </div>
           </div>
         </div>

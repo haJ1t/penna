@@ -761,7 +761,7 @@ function ManuscriptSubmissionContent() {
                 <Sparkles size={40} className="text-gold" />
               </div>
 
-              <span className="badge badge-gold" style={{ marginBottom: '1rem' }}>
+              <span className="badge-gold" style={{ marginBottom: '1rem' }}>
                 {activeLang === 'tr' ? 'BAŞVURU BAŞARIYLA ALINDI' : 'APPLICATION SUCCESSFULLY RECEIVED'}
               </span>
 

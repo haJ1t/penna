@@ -46,7 +46,7 @@ export function Header() {
   // Scroll detection for header backdrop transition
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 15);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -68,20 +68,67 @@ export function Header() {
   const handleMegaMenuMouseLeave = () => {
     megaMenuTimeoutRef.current = setTimeout(() => {
       setIsMegaMenuOpen(false);
-    }, 180);
+    }, 200);
   };
 
   return (
     <>
+      {/* ==================== 1. EDITORIAL TOPBAR ==================== */}
+      <div className="topbar-wrapper hide-on-mobile">
+        <div className="container-custom">
+          <div className="topbar-container">
+            <div className="topbar-left">
+              <a href="tel:+442046156000" className="topbar-contact-link">
+                <span className="text-gold">London:</span> +44 20 4615 6000
+              </a>
+              <span style={{ opacity: 0.25, color: 'var(--text-muted)' }}>|</span>
+              <a href="tel:+902129005000" className="topbar-contact-link">
+                <span className="text-gold">İstanbul:</span> +90 212 900 5000
+              </a>
+            </div>
+
+            <div className="topbar-center hide-on-tablet">
+              <span>
+                {activeLang === 'tr'
+                  ? '₺1.500 ve üzeri siparişlerde ÜCRETSİZ küresel kargo'
+                  : 'FREE worldwide shipping on orders over £50 / ₺1,500'}
+              </span>
+            </div>
+
+            <div className="topbar-right">
+              <div className="topbar-switchers">
+                <button
+                  type="button"
+                  onClick={() => setCurrency(currency === 'GBP' ? 'TRY' : 'GBP')}
+                  className="topbar-toggle-btn"
+                  title={activeLang === 'tr' ? 'Para birimini değiştir' : 'Change currency'}
+                >
+                  {isCurrHydrated ? (currency === 'GBP' ? '£ GBP' : '₺ TRY') : '£ GBP'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLang(activeLang === 'tr' ? 'en' : 'tr')}
+                  className="topbar-toggle-btn active"
+                  title={activeLang === 'tr' ? 'Switch to English' : 'Türkçeye geç'}
+                >
+                  {activeLang === 'tr' ? 'TR' : 'EN'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== 2. MAIN STICKY HEADER ==================== */}
       <header className={`header-wrapper ${isScrolled ? 'header-scrolled' : ''}`}>
         <div className="container-custom">
           <div className="header-container">
-            {/* Left: Brand Logo */}
+            {/* Brand Logo */}
             <div className="header-logo-col">
               <PegasusLogo size="md" />
             </div>
 
-            {/* Center: Main Navigation */}
+            {/* Desktop Navigation */}
             <nav className="header-nav-col hide-on-tablet" aria-label="Main Navigation">
               <ul className="nav-menu">
                 <li className="nav-link-item">
@@ -98,7 +145,7 @@ export function Header() {
 
                 {/* Mega Menu Trigger for Publishing Services */}
                 <li
-                  className="nav-link-item"
+                  className="nav-link-item has-megamenu"
                   onMouseEnter={handleMegaMenuMouseEnter}
                   onMouseLeave={handleMegaMenuMouseLeave}
                 >
@@ -109,52 +156,6 @@ export function Header() {
                     <span>{activeLang === 'tr' ? 'YAYINCILIK HİZMETLERİ' : 'PUBLISHING SERVICES'}</span>
                     <ChevronDown size={14} style={{ opacity: 0.7 }} />
                   </Link>
-
-                  {/* Mega Menu Overlay */}
-                  {isMegaMenuOpen && (
-                    <div className="mega-menu-overlay" role="region" aria-label="Publishing Services Menu">
-                      <div className="container-custom">
-                        <div className="mega-menu-grid">
-                          {publishingServices.map((srv) => (
-                            <Link
-                              key={srv.id}
-                              href={`/services/${srv.slug}`}
-                              className="mega-service-item"
-                            >
-                              <div className="mega-service-icon">
-                                {serviceIconsMap[srv.icon] || <BookOpen size={18} />}
-                              </div>
-                              <div>
-                                <h4 className="mega-service-title">{srv.title[activeLang] || srv.title.tr}</h4>
-                                <p className="mega-service-desc">{srv.shortDescription[activeLang] || srv.shortDescription.tr}</p>
-                                <span className="mega-service-price">
-                                  {activeLang === 'tr' ? 'Başlangıç: ' : 'From: '}
-                                  {isCurrHydrated ? formatPrice(srv.startingPriceGBP, srv.startingPriceTRY) : `£${srv.startingPriceGBP}`}
-                                </span>
-                              </div>
-                            </Link>
-                          ))}
-
-                          {/* Promo Action Box */}
-                          <div className="mega-promo-box">
-                            <div>
-                              <h4 className="mega-promo-title">
-                                {activeLang === 'tr' ? 'El Yazmanızı Değerlendirelim' : 'Manuscript Appraisal'}
-                              </h4>
-                              <p className="mega-promo-desc">
-                                {activeLang === 'tr'
-                                  ? 'Eserinizi Londra editörlerimiz incelesin, 48 saat içinde yayın teklifinizi hazırlayalım.'
-                                  : 'Our London editorial team will review your manuscript and prepare a tailored publishing proposal within 48 hours.'}
-                              </p>
-                            </div>
-                            <Link href="/manuscript" className="btn btn-gold btn-sm">
-                              {activeLang === 'tr' ? 'DOSYA GÖNDER' : 'SUBMIT MANUSCRIPT'}
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </li>
 
                 <li className="nav-link-item">
@@ -177,30 +178,10 @@ export function Header() {
               </ul>
             </nav>
 
-            {/* Right: Actions */}
+            {/* Header Right Actions */}
             <div className="header-actions">
-              {/* Language Switcher */}
-              <div className="header-switchers hide-on-tablet" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', marginRight: '0.25rem' }}>
-                <button
-                  type="button"
-                  onClick={() => setCurrency(currency === 'GBP' ? 'TRY' : 'GBP')}
-                  className="topbar-toggle-btn"
-                  title={activeLang === 'tr' ? 'Para birimini değiştir' : 'Change currency'}
-                >
-                  {isCurrHydrated ? (currency === 'GBP' ? '£ GBP' : '₺ TRY') : '£ GBP'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang(activeLang === 'tr' ? 'en' : 'tr')}
-                  className="topbar-toggle-btn active"
-                  title={activeLang === 'tr' ? 'Switch to English' : 'Türkçeye geç'}
-                >
-                  {activeLang.toUpperCase()}
-                </button>
-              </div>
-
               <Link href="/store" className="header-icon-btn hide-on-mobile" title={activeLang === 'tr' ? 'Arama' : 'Search'}>
-                <Search size={16} />
+                <Search size={17} />
               </Link>
 
               <button
@@ -209,7 +190,7 @@ export function Header() {
                 onClick={toggleCart}
                 aria-label="Shopping Bag"
               >
-                <ShoppingBag size={17} />
+                <ShoppingBag size={18} />
                 {isCartHydrated && totalCount > 0 && (
                   <span className="cart-count-badge">{totalCount}</span>
                 )}
@@ -230,6 +211,58 @@ export function Header() {
             </div>
           </div>
         </div>
+
+        {/* Full-Width Mega Menu Overlay (Positioned to header-wrapper) */}
+        {isMegaMenuOpen && (
+          <div
+            className="mega-menu-overlay"
+            role="region"
+            aria-label="Publishing Services Menu"
+            onMouseEnter={handleMegaMenuMouseEnter}
+            onMouseLeave={handleMegaMenuMouseLeave}
+          >
+            <div className="container-custom">
+              <div className="mega-menu-grid">
+                {publishingServices.map((srv) => (
+                  <Link
+                    key={srv.id}
+                    href={`/services/${srv.slug}`}
+                    className="mega-service-item"
+                  >
+                    <div className="mega-service-icon">
+                      {serviceIconsMap[srv.icon] || <BookOpen size={20} />}
+                    </div>
+                    <div>
+                      <h4 className="mega-service-title">{srv.title[activeLang] || srv.title.tr}</h4>
+                      <p className="mega-service-desc">{srv.shortDescription[activeLang] || srv.shortDescription.tr}</p>
+                      <span className="mega-service-price">
+                        {activeLang === 'tr' ? 'Başlangıç: ' : 'From: '}
+                        {isCurrHydrated ? formatPrice(srv.startingPriceGBP, srv.startingPriceTRY) : `£${srv.startingPriceGBP}`}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+
+                {/* Promo Action Box */}
+                <div className="mega-promo-box">
+                  <div>
+                    <h4 className="mega-promo-title">
+                      {activeLang === 'tr' ? 'El Yazmanızı Değerlendirelim' : 'Manuscript Appraisal'}
+                    </h4>
+                    <p className="mega-promo-desc">
+                      {activeLang === 'tr'
+                        ? 'Eserinizi Londra editörlerimiz incelesin, 48 saat içinde yayın teklifinizi hazırlayalım.'
+                        : 'Our London editorial team will review your manuscript and prepare a tailored publishing proposal within 48 hours.'}
+                    </p>
+                  </div>
+                  <Link href="/manuscript" className="btn btn-gold btn-sm">
+                    {activeLang === 'tr' ? 'DOSYA GÖNDER' : 'SUBMIT MANUSCRIPT'}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Mobile Drawer Navigation */}

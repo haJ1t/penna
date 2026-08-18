@@ -8,20 +8,12 @@ import { books, Book, BookGenre } from '../data/books';
 import { authorTestimonials } from '../data/reviews';
 import { QuickViewModal } from '../components/store/QuickViewModal';
 import {
-  BookOpen,
   ArrowRight,
-  Sparkles,
   CheckCircle2,
-  Phone,
-  Mail,
-  ShieldCheck,
-  Award,
-  Globe,
   Star,
   Eye,
   ShoppingBag,
-  Layers,
-  Feather,
+  ShieldCheck,
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -154,10 +146,10 @@ export default function HomePage() {
                 />
                 <div className="hero-book-caption">
                   <div>
-                    <span style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: 'var(--gold-primary)', textTransform: 'uppercase' }}>
+                    <span className="badge-gold" style={{ fontSize: '0.65rem' }}>
                       COLLECTOR'S EDITION
                     </span>
-                    <h4 style={{ fontFamily: 'var(--font-serif)', color: '#fff', fontSize: '1rem', marginTop: '0.2rem' }}>
+                    <h4 className="serif-title text-white" style={{ fontSize: '1rem', marginTop: '0.35rem' }}>
                       {activeLang === 'tr' ? 'Özel Deri Cilt & Altın Varak Baskı' : 'Bespoke Cloth & Gold Gilded Edition'}
                     </h4>
                   </div>
@@ -248,16 +240,14 @@ export default function HomePage() {
                     {/* Hover Actions */}
                     <div className="book-card-hover-actions">
                       <button
-                        className="btn btn-gold btn-sm"
-                        style={{ width: '100%' }}
+                        className="btn btn-gold btn-sm w-full"
                         onClick={(e) => handleAddToCart(e, book)}
                       >
                         <ShoppingBag size={14} />
                         {activeLang === 'tr' ? 'SEPETE EKLE' : 'ADD TO BAG'}
                       </button>
                       <button
-                        className="btn btn-white-outline btn-sm"
-                        style={{ width: '100%' }}
+                        className="btn btn-white-outline btn-sm w-full"
                         onClick={() => handleOpenQuickView(book)}
                       >
                         <Eye size={14} />
@@ -378,9 +368,69 @@ export default function HomePage() {
 
 
       {/* =========================================================================
+          SECTION 5: AUTHOR TESTIMONIALS & EDITORIAL ACCLAIM
+          ========================================================================= */}
+      <section className="section-padding testimonials-editorial-section" aria-label="Author Testimonials">
+        <div className="container-custom">
+          <div className="section-header-editorial">
+            <div className="section-title-wrap">
+              <span className="hero-pretitle-badge" style={{ marginBottom: '0.8rem' }}>
+                <span className="hero-pretitle-line" />
+                <span>{activeLang === 'tr' ? 'YAZAR DENEYİMLERİ' : 'AUTHOR ACCLAIM'}</span>
+              </span>
+              <h2>{activeLang === 'tr' ? 'Yazarlarımızın Dilinden PENNA Deneyimi' : 'Voices of Our Distinguished Authors'}</h2>
+              <p>{activeLang === 'tr' ? 'Eserlerini dünya standartlarında yayınlayan yazarlarımızın edebi yolculukları.' : 'Real publishing journeys from raw manuscripts to Amazon #1 rankings and global release.'}</p>
+            </div>
+            <Link href="/authors" className="btn btn-gold-outline btn-sm">
+              {activeLang === 'tr' ? 'TÜM YORUMLARI GÖR' : 'ALL REVIEWS'}
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="testimonials-editorial-grid">
+            {authorTestimonials.slice(0, 3).map((review) => {
+              const initials = review.authorName
+                .split(' ')
+                .filter((p) => !p.includes('.'))
+                .slice(0, 2)
+                .map((n) => n[0])
+                .join('');
+
+              return (
+                <div key={review.id} className="testimonial-editorial-card">
+                  <div>
+                    <div className="testimonial-quote-mark">&ldquo;</div>
+                    <p className="testimonial-quote-text">
+                      {review.content[activeLang] || review.content.tr}
+                    </p>
+                  </div>
+
+                  <div className="testimonial-author-footer">
+                    <div className="testimonial-avatar-initials">{initials || 'P'}</div>
+                    <div>
+                      <div className="testimonial-author-name">{review.authorName}</div>
+                      <div className="testimonial-author-title">
+                        {review.authorTitle[activeLang] || review.authorTitle.tr}
+                      </div>
+                      {review.verified && (
+                        <div className="testimonial-verified-badge">
+                          <ShieldCheck size={12} />
+                          <span>{activeLang === 'tr' ? 'Doğrulanmış Yazar' : 'Verified Author'}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           SECTION 6: EDITORIAL CONSULTATION & MANUSCRIPT CTA BANNER
           ========================================================================= */}
-      <section className="section-padding" style={{ background: '#080a0e' }} aria-label="Book Consultation & Submission Banner">
+      <section className="section-padding store-showcase-section" aria-label="Book Consultation & Submission Banner">
         <div className="container-custom">
           <div className="cta-editorial-banner">
             <div className="cta-banner-content">

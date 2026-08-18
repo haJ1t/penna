@@ -459,7 +459,7 @@ END:VCALENDAR`;
                 <CheckCircle2 size={44} className="text-gold" />
               </div>
 
-              <span className="badge badge-gold" style={{ marginBottom: '1rem' }}>
+              <span className="badge-gold" style={{ marginBottom: '1rem' }}>
                 {activeLang === 'tr' ? 'RANDEVUNUZ ONAYLANDI' : 'APPOINTMENT CONFIRMED'}
               </span>
 

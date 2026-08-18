@@ -28,7 +28,7 @@
   --text-white: #ffffff;
   --text-silver: #c5cbd4;
   --text-muted: #848f9f;
-  --text-dim: #5a6474;
+  --text-dim: #808c9e;
   --text-gold: #c5a880;
   --text-gold-light: #dfcaaa;
 
@@ -236,3 +236,84 @@ input, select, textarea {
   padding-top: 3.5rem;
   padding-bottom: 3.5rem;
 }
+
+/* ==================== GLOBAL HELPER UTILITIES ==================== */
+.text-gold { color: var(--gold-primary) !important; }
+.text-gold-light { color: var(--gold-light) !important; }
+.text-white { color: var(--text-white) !important; }
+.text-silver { color: var(--text-silver) !important; }
+.text-muted { color: var(--text-muted) !important; }
+.text-dim { color: var(--text-dim) !important; }
+.text-center { text-align: center !important; }
+.serif-title { font-family: var(--font-serif) !important; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; }
+.w-full { width: 100% !important; }
+.flex-shrink-0 { flex-shrink: 0 !important; }
+.cursor-pointer { cursor: pointer !important; }
+
+.gold-gradient-text,
+.text-gold-gradient {
+  color: var(--gold-light) !important;
+}
+
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  background: rgba(197, 168, 128, 0.1);
+  border: 1px solid rgba(197, 168, 128, 0.3);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-xs);
+}
+
+/* Stitch Aureate Archive Design Utilities */
+.gold-rule {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.gold-border {
+  border: 1px solid var(--border-subtle);
+}
+
+.gold-border-t {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ornament-diamond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem auto 2rem auto;
+}
+
+.ornament-diamond::before,
+.ornament-diamond::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold-primary);
+  opacity: 0.4;
+}
+
+.ornament-diamond-glyph {
+  color: var(--gold-primary);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.hover-gold-fill {
+  transition: all var(--transition-smooth);
+}
+
+.hover-gold-fill:hover {
+  background: linear-gradient(135deg, rgba(197, 168, 128, 0.15) 0%, rgba(197, 168, 128, 0.4) 100%);
+  border-color: var(--gold-primary);
+  color: var(--text-white);
+}
+

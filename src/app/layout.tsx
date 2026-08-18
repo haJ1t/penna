@@ -112,11 +112,6 @@ export default function RootLayout({
       </head>
       <body>
         <Providers>
-          {/* Accessibility Skip Link */}
-          <a href="#main-content" className="skip-to-content-btn">
-            Skip to main content / Ana içeriğe atla
-          </a>
-
           {/* Main Sticky Header with Mega Menu & Cart Trigger */}
           <Header />
 
